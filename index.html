@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda - Geogret & Ángela</title>
+    
+    <!-- Tarjeta Interactiva de WhatsApp -->
+    <meta property="og:title" content="¡Nos Casamos! 💍 Geogret & Ángela">
+    <meta property="og:description" content="Te invitamos a compartir con nosotros este día tan especial. Haz clic para ver la invitación.">
+    <meta property="og:image" content="img/portada-whatsapp.jpg">
+    <meta property="og:type" content="website">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        /* Estilos Generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Playfair Display', 'Georgia', serif;
+        }
+
+        body {
+            background-color: #fcf9f5;
+            color: #5a4b41;
+            text-align: center;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        /* Tipografías Románticas */
+        h1, h2, .names {
+            font-family: 'Great Vibes', cursive;
+            color: #ffffff;
+            font-weight: 400;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .names {
+            font-size: 3.5rem;
+            margin: 20px 0;
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #bc9c82;
+            text-shadow: none;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f0e6df;
+            padding-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #706055;
+            margin-bottom: 15px;
+            padding: 0 25px;
+        }
+
+        .accent-text {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #b0937a;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .hero-accent-text {
+            color: #f7ebe1;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+
+        /* Secciones */
+        section {
+            padding: 45px 20px;
+            border-bottom: 1px solid #f9f5f0;
+        }
+
+        /* Portada con Carrusel */
+        .hero {
+            position: relative;
+            padding: 60px 20px;
+            overflow: hidden;
+            color: #ffffff;
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55));
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+        }
+
+        .flower-icon {
+            font-size: 2rem;
+            color: #e6cbbe;
+            margin-bottom: 15px;
+        }
+
+        /* Contador */
+        .countdown-container {
+            background-color: #fbf7f2;
+            border: 1px solid #f0e5da;
+            border-radius: 12px;
+            margin: 25px 15px;
+            padding: 20px 10px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+        }
+
+        .countdown-item {
+            flex: 1;
+        }
+
+        .countdown-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #b0937a;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #9c8b80;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            background-color: #b0937a;
+            color: #ffffff;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 4px 10px rgba(176, 147, 122, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin: 10px 0;
+            width: 85%;
+        }
+
+        .btn:hover {
+            background-color: #9c8169;
+            transform: translateY(-2px);
+        }
+
+        /* Reproductor de Música */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid #e0d5cb;
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            font-size: 0.85rem;
+        }
+
+        .music-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background-color: #b0937a;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        /* Formulario RSVP */
+        .rsvp-form {
+            text-align: left;
+            padding: 10px 15px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #706055;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #dcd1c4;
+            border-radius: 8px;
+            background-color: #faf8f5;
+            font-size: 1rem;
+            color: #5a4b41;
+            outline: none;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        /* Ajustes Móviles */
+        @media (max-width: 480px) {
+            .names {
+                font-size: 2.8rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            p {
+                padding: 0 10px;
+                font-size: 0.98rem;
+            }
+            .countdown-number {
+                font-size: 1.4rem;
+            }
+            .countdown-label {
+                font-size: 0.65rem;
+            }
+            .btn {
+                width: 100%;
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+            .music-player {
+                bottom: 15px;
+                right: 15px;
+                left: 15px;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- REPRODUCTOR DE MÚSICA -->
+        <div class="music-player">
+            <span>🎵 Canción Especial</span>
+            <button class="music-btn" id="playAudio" onclick="toggleMusic()">▶</button>
+            <audio id="bgSong" loop src="img/cancion.mp3"></audio>
+        </div>
+
+        <!-- PORTADA CON CARRUSEL DE FOTOS (Con Mayúscula 'Foto') -->
+        <section class="hero">
+            <div class="hero-slideshow">
+                <div class="slide active" style="background-image: url('img/Foto1.jpg');"></div>
+                <div class="slide" style="background-image: url('img/Foto2.jpg');"></div>
+                <div class="slide" style="background-image: url('img/Foto3.jpg');"></div>
+                <div class="slide" style="background-image: url('img/Foto4.jpg');"></div>
+                <div class="slide" style="background-image: url('img/Foto5.jpg');"></div>
+                <div class="slide" style="background-image: url('img/Foto6.jpg');"></div>
+            </div>
+            
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <div class="flower-icon">❦</div>
+                <p class="accent-text hero-accent-text">Nuestra Unión</p>
+                <div class="names">Geogret<br>&<br>Ángela</div>
+                <p style="font-style: italic; font-size: 1.1rem; color: #f2e8df; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
+                    "El amor no se busca, se construye día con día. Hoy decidimos dar el paso más importante de nuestras vidas."
+                </p>
+                <div class="flower-icon" style="margin-top: 15px;">❦</div>
+            </div>
+        </section>
+
+        <!-- FECHA Y CONTADOR -->
+        <section style="background-color: #fdfcfb;">
+            <p class="accent-text">Te Invitamos a Celebrar</p>
+            <h2 style="font-size: 1.8rem; margin-top: 10px;">Sábado, 24 de Octubre de 2026</h2>
+            <p style="font-weight: bold; font-size: 1.2rem; color: #b0937a;">09:00 AM</p>
+            
+            <div class="countdown-container">
+                <span class="accent-text" style="font-size: 0.8rem; display:block; margin-bottom:10px;">Faltan muy pocos días</span>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Días</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Horas</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Min.</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">00</span>
+                        <span class="countdown-label">Seg.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UBICACIÓN -->
+        <section>
+            <h2>📍 Lugar de la Celebración</h2>
+            <p>La ceremonia y recepción se llevarán a cabo en un ambiente lleno de magia y romance.</p>
+            <p style="font-style: italic; color: #9c8b80;">(Aquí se actualizará la dirección exacta que nos indiques)</p>
+            
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn">Ver en Google Maps</a>
+        </section>
+
+        <!-- DETALLES ESPECIALES, MESA DE REGALOS Y PAGO MÓVIL / QR -->
+        <section style="background-color: #faf7f2;">
+            <h2>✨ Detalles Especiales</h2>
+            <p><strong>Código de Vestimenta:</strong> Formal / Elegante.<br>Tu presencia con tu mejor atuendo hará nuestro día aún más hermoso.</p>
+            
+            <p style="margin-top: 20px;"><strong>Mesa de Regalos:</strong><br>Su presencia es nuestro mayor regalo, pero si desean realizarnos un obsequio, dispondremos de lluvia de sobres el día del evento o pueden realizar un Pago Móvil / Transferencia:</p>
+            
+            <!-- DATOS BANCARIOS -->
+            <div style="background-color: #ffffff; border: 1px solid #e0d5cb; border-radius: 10px; padding: 15px; margin: 15px auto; text-align: left; max-width: 90%;">
+                <p style="padding: 0; margin-bottom: 5px;"><strong>Banco:</strong> Banco de Venezuela</p>
+                <p style="padding: 0; margin-bottom: 5px;"><strong>Pago Móvil:</strong> 0426-0390059</p>
+                <p style="padding: 0; margin-bottom: 5px;"><strong>Cédula:</strong> V-00.000.000</p>
+                <p style="padding: 0; margin-bottom: 0;"><strong>Titular:</strong> Geogret / Ángela</p>
+            </div>
+
+            <!-- CÓDIGO QR -->
+            <div style="margin-top: 15px;">
+                <p style="font-size: 0.85rem; color: #9c8b80; margin-bottom: 8px;">O si prefieres, puedes escanear nuestro código QR:</p>
+                <img src="img/qr-pago.jpg" alt="Código QR de Pago Móvil" style="width: 150px; height: 150px; border-radius: 8px; border: 1px solid #d4bda7; padding: 4px; background: #fff;">
+            </div>
+        </section>
+
+        <!-- CONFIRMACIÓN RSVP -->
+        <section id="rsvp">
+            <h2>✍️ Confirmación de Asistencia</h2>
+            <p>Por favor, ayúdanos a organizar todo a la perfección confirmando tu asistencia antes del 10 de octubre de 2026.</p>
+            
+            <div class="rsvp-form">
+                <div class="form-group">
+                    <label for="guest-name">Nombre y Apellido:</label>
+                    <input type="text" id="guest-name" placeholder="Ej. Juan Pérez" required>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Asistirás a nuestra boda?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="attendance" value="Sí, asistiré con mucho gusto" checked> ¡Sí, ahí estaré!
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="attendance" value="Lamentablemente no podré asistir"> No podré asistir
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn" style="width:100%; margin-top:10px;" onclick="enviarConfirmacion()">
+                    Enviar Confirmación por WhatsApp
+                </button>
+            </div>
+        </section>
+
+        <!-- ÁLBUM DE FOTOS -->
+        <section style="background-color: #faf7f2;">
+            <h2>📸 Nuestro Álbum de Fotos</h2>
+            <p>¡Queremos conservar cada recuerdo! Captura los momentos más divertidos y emotivos de nuestra boda y compártelos con nosotros.</p>
+            <p style="font-size: 0.95rem; font-style: italic; color: #9c8b80;">Puedes subir tus fotos directamente aquí o escaneando el código QR en las mesas el día del evento.</p>
+            
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSczK8L4oyNzTidJyjFhSD5ReR27giq50amjfICc4-SMbVv1GQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="btn">Compartir Fotos</a>
+        </section>
+
+        <footer style="padding: 25px 10px; background-color: #ffffff; font-size: 0.85rem; color: #b0937a; letter-spacing: 1px;">
+            Hecho con ♡ para la boda de Geogret & Ángela
+        </footer>
+
+    </div>
+
+    <script>
+        // CARRUSEL AUTOMÁTICO DE FOTOS
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slideshow .slide');
+        
+        function nextSlide() {
+            if (slides.length > 0) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+        }
+
+        setInterval(nextSlide, 4000);
+
+        // CUENTA REGRESIVA
+        const weddingDate = new Date('October 24, 2026 09:00:00').getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerHTML = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerHTML = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerHTML = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerHTML = seconds < 10 ? '0' + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.querySelector('.countdown-container').innerHTML = "<p style='font-size: 1.2rem; font-weight: bold; color: #b0937a;'>¡Llegó el gran día!</p>";
+            }
+        }, 1000);
+
+        // CONTROL DE MÚSICA
+        function toggleMusic() {
+            const audio = document.getElementById('bgSong');
+            const btn = document.getElementById('playAudio');
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = "⏸";
+            } else {
+                audio.pause();
+                btn.innerHTML = "▶";
+            }
+        }
+
+        // MÚSICA AUTOMÁTICA AL PRIMER TOCADO DE PANTALLA
+        function iniciarAudioAutomatico() {
+            const audio = document.getElementById('bgSong');
+            const btn = document.getElementById('playAudio');
+            
+            audio.play().then(() => {
+                btn.innerHTML = "⏸";
+            }).catch(error => {
+                console.log("El navegador requiere interacción previa.");
+            });
+
+            document.removeEventListener('click', iniciarAudioAutomatico);
+            document.removeEventListener('touchstart', iniciarAudioAutomatico);
+            document.removeEventListener('scroll', iniciarAudioAutomatico);
+        }
+
+        document.addEventListener('click', iniciarAudioAutomatico);
+        document.addEventListener('touchstart', iniciarAudioAutomatico);
+        document.addEventListener('scroll', iniciarAudioAutomatico);
+
+        // CONFIRMACIÓN WHATSAPP
+        function enviarConfirmacion() {
+            const nombre = document.getElementById('guest-name').value.trim();
+            const asistencia = document.querySelector('input[name="attendance"]:checked').value;
+
+            if (nombre === "") {
+                alert("Por favor, ingresa tu nombre y apellido para confirmar.");
+                return;
+            }
+
+            const telefonoBoda = "584260390059";
+
+            let mensaje = `💍 *CONFIRMACIÓN DE ASISTENCIA* 💍%0A`;
+            mensaje += `Hola Geogret y Ángela, aquí les envío mi respuesta:%0A%0A`;
+            mensaje += `👤 *Nombre:* ${nombre}%0A`;
+            mensaje += `💌 *Asistencia:* ${asistencia}`;
+
+            const urlWhatsApp = `https://api.whatsapp.com/send?phone=${telefonoBoda}&text=${mensaje}`;
+            window.open(urlWhatsApp, '_blank');
+        }
+    </script>
+</body>
+</html>
